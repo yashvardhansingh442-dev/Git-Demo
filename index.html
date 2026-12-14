@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIT MASTERY // 8-Bit Knowledge Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0f1b;
+      --panel: #1a1c2c;
+      --panel-alt: #262b44;
+      --border: #5a6988;
+      --text: #f4f4f4;
+      --muted: #94b0c2;
+      --green: #38b764;
+      --yellow: #ffcd75;
+      --orange: #ef7d57;
+      --red: #b13e53;
+      --blue: #41a6f6;
+      --purple: #9b5de5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(65, 166, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(65, 166, 246, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text);
+      font-family: 'VT323', 'Courier New', monospace;
+      font-size: 22px;
+      line-height: 1.45;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .pixel-box {
+      background: var(--panel);
+      border: 4px solid var(--border);
+      box-shadow:
+        0 6px 0 #07070e,
+        inset 0 0 0 4px #11121d;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    h1, h2, h3, .pixel-font {
+      font-family: 'Press Start 2P', 'Courier New', monospace;
+      letter-spacing: 0.5px;
+    }
+
+    .title-banner {
+      text-align: center;
+      padding: 24px 16px;
+    }
+
+    .title-banner h1 {
+      font-size: clamp(18px, 3.5vw, 28px);
+      color: var(--yellow);
+      margin: 0 0 10px;
+      text-shadow: 3px 3px 0 #000;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      align-items: center;
+      background: var(--panel-alt);
+      border: 3px solid var(--border);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .hud-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hud-label {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .hud-value {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 13px;
+      color: var(--yellow);
+    }
+
+    .hearts {
+      color: var(--red);
+      font-size: 20px;
+      letter-spacing: 4px;
+    }
+
+    .xp-bar-wrap {
+      width: 100%;
+      height: 16px;
+      background: #0d0e17;
+      border: 2px solid var(--border);
+      overflow: hidden;
+    }
+
+    .xp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--green) 0px,
+        var(--green) 10px,
+        #257942 10px,
+        #257942 12px
+      );
+      transition: width 0.25s steps(8);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .btn {
+      font-family: 'Press Start 2P', 'Courier New', monospace;
+      font-size: 12px;
+      padding: 14px 16px;
+      border: 4px solid #000;
+      background: var(--blue);
+      color: #0b0b14;
+      cursor: pointer;
+      box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.25), 0 4px 0 #000;
+      transition: transform 0.05s;
+      text-align: center;
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.25), 0 1px 0 #000;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-green { background: var(--green); }
+    .btn-yellow { background: var(--yellow); }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-orange { background: var(--orange); }
+
+    .badge {
+      display: inline-block;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      padding: 6px 10px;
+      background: var(--panel-alt);
+      border: 2px solid var(--blue);
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: 26px;
+      margin: 0 0 16px;
+      color: #fff;
+    }
+
+    code {
+      background: #0d0e17;
+      border: 1px solid #3a4466;
+      padding: 1px 6px;
+      color: var(--yellow);
+      font-family: 'VT323', monospace;
+      font-size: 22px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      font-family: 'VT323', monospace;
+      font-size: 23px;
+      padding: 12px 16px;
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 3px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.1s, background 0.1s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--yellow);
+      background: #303759;
+    }
+
+    .option-key {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      background: #11121d;
+      border: 2px solid var(--border);
+      padding: 4px 8px;
+      color: var(--yellow);
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      border-color: var(--green);
+      background: rgba(56, 183, 100, 0.22);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--red);
+      background: rgba(177, 62, 83, 0.25);
+    }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 3px solid var(--border);
+      background: #121320;
+    }
+
+    .feedback.ok { border-color: var(--green); }
+    .feedback.bad { border-color: var(--red); }
+
+    .feedback-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .feedback.ok .feedback-title { color: var(--green); }
+    .feedback.bad .feedback-title { color: var(--orange); }
+
+    .actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hidden { display: none !important; }
+
+    .rank-card {
+      text-align: center;
+      padding: 20px;
+      border: 3px solid var(--yellow);
+      background: var(--panel-alt);
+      margin: 16px 0;
+    }
+
+    .rank-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 18px;
+      color: var(--yellow);
+      margin: 8px 0;
+    }
+
+    .review-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-item {
+      background: #121320;
+      border: 2px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 19px;
+      margin-top: 12px;
+    }
+
+    .footer-note a {
+      color: var(--blue);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="pixel-box title-banner">
+      <h1>👾 GIT MASTERY QUIZ</h1>
+      <p class="subtitle">8-Bit Knowledge Check · Levels 00–10 · Press Start to Test Your Skills</p>
+    </header>
+
+    <section class="hud" aria-label="Player HUD">
+      <div class="hud-item">
+        <span class="hud-label">HP</span>
+        <span class="hearts" id="hud-hp">♥♥♥</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">SCORE / XP</span>
+        <span class="hud-value" id="hud-xp">0 XP</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">STREAK</span>
+        <span class="hud-value" id="hud-streak">0x 🔥</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">PROGRESS</span>
+        <div class="xp-bar-wrap"><div class="xp-bar-fill" id="hud-bar"></div></div>
+      </div>
+    </section>
+
+    <!-- START SCREEN -->
+    <section class="pixel-box" id="screen-start">
+      <h2 style="font-size: 15px; color: var(--yellow); margin-top: 0;">🕹️ SELECT YOUR CAMPAIGN</h2>
+      <p>Answer questions across Git Foundations, Branching, Merge vs Rebase, Conflicts, Interactive Rebase, Cherry-Pick, Stash, Reset/Revert, Tags, PRs & GitHub Actions.</p>
+      <p style="color: var(--muted);">Controls: Click an option or press keys <code>1</code>–<code>4</code>. Press <code>Enter</code> for next.</p>
+
+      <div class="mode-grid">
+        <button class="btn btn-green" onclick="startQuiz('all')">⚔️ FULL CAMPAIGN (15 Qs)</button>
+        <button class="btn btn-yellow" onclick="startQuiz('basics')">🌱 WORLDS 0–2 (Foundations & Merge)</button>
+        <button class="btn btn-purple" onclick="startQuiz('advanced')">🔥 WORLDS 3–5 (Rebase, Undo & CI)</button>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section class="pixel-box hidden" id="screen-quiz">
+      <div class="badge" id="q-badge">LVL 00 · FOUNDATIONS</div>
+      <p class="question-text" id="q-text"></p>
+      <div class="options" id="q-options"></div>
+      <div class="feedback hidden" id="q-feedback">
+        <div class="feedback-title" id="fb-title"></div>
+        <div id="fb-body"></div>
+      </div>
+      <div class="actions-row">
+        <span id="q-counter" style="color: var(--muted);">Question 1 / 15</span>
+        <button class="btn btn-yellow hidden" id="btn-next" onclick="nextQuestion()">NEXT QUEST ▶</button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section class="pixel-box hidden" id="screen-result">
+      <h2 style="font-size: 16px; color: var(--yellow); margin-top: 0; text-align: center;">🏆 CAMPAIGN COMPLETE!</h2>
+      <div class="rank-card">
+        <div style="color: var(--muted);">FINAL RANK</div>
+        <div class="rank-title" id="res-rank">🌱 GIT APPRENTICE</div>
+        <div id="res-stats" style="font-size: 24px;"></div>
+      </div>
+      <div id="res-review-wrap" class="hidden">
+        <h3 style="font-size: 13px; color: var(--orange);">📜 QUESTS TO REVIEW</h3>
+        <div class="review-list" id="res-review"></div>
+      </div>
+      <div class="actions-row" style="justify-content: center; margin-top: 22px;">
+        <button class="btn btn-green" onclick="resetToMenu()">🔄 PLAY AGAIN</button>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Part of <a href="../README.md">Git Mastery</a> · Works offline & on GitHub Pages
+    </p>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      {
+        world: 'basics',
+        level: 'LVL 00 · Foundations',
+        q: 'Which command stages individual chunks (hunks) of a modified file interactively?',
+        options: ['git add -p', 'git stage --chunk', 'git commit -a', 'git diff --staged'],
+        answer: 0,
+        explain: '`git add -p` (patch mode) walks through each hunk and lets you press `y`, `n`, or `s` to build clean atomic commits.'
+      },
+      {
+        world: 'basics',
+        level: 'LVL 00 · Foundations',
+        q: 'You added `debug.log` to `.gitignore`, but `git status` still tracks changes to it. How do you stop tracking it without deleting the file?',
+        options: [
+          'git rm debug.log',
+          'git rm --cached debug.log',
+          'git clean -f debug.log',
+          'git ignore debug.log'
+        ],
+        answer: 1,
+        explain: '`.gitignore` only ignores untracked files. `git rm --cached <file>` removes it from the index while keeping it on disk.'
+      },
+      {
+        world: 'basics',
+        level: 'LVL 00 · Foundations',
+        q: 'You accidentally committed an API key, then deleted the file in the next commit. Is the secret safe?',
+        options: [
+          'Yes, deleting it removes it from Git',
+          'Yes, if you also add it to .gitignore',
+          'No, the key remains in Git history — rotate/revoke it immediately',
+          'Only if you run git status'
+        ],
+        answer: 2,
+        explain: 'Git keeps every historical snapshot. Always rotate/revoke leaked credentials immediately.'
+      },
+      {
+        world: 'basics',
+        level: 'LVL 01 · Branching Strategy',
+        q: 'Which command creates a new branch `feature/login` and switches to it immediately?',
+        options: [
+          'git branch feature/login',
+          'git switch -c feature/login',
+          'git merge feature/login',
+          'git push -u origin feature/login'
+        ],
+        answer: 1,
+        explain: '`git switch -c <name>` creates the branch and switches to it in one command.'
+      },
+      {
+        world: 'basics',
+        level: 'LVL 02 · Merge vs Rebase',
+        q: 'What happens to commit hashes when you run `git rebase main` on a feature branch?',
+        options: [
+          'Hashes stay identical',
+          'Commits are deleted permanently',
+          'Commits are replayed with new parents, so they get new hashes',
+          'Git creates a two-parent merge commit'
+        ],
+        answer: 2,
+        explain: 'Because each replayed commit has a new parent, Git computes a brand-new commit hash. Never rebase shared/pushed branches!'
+      },
+      {
+        world: 'basics',
+        level: 'LVL 03 · Merge Conflicts',
+        q: 'During a merge conflict, what is between `<<<<<<< HEAD` and `=======`?',
+        options: [
+          'The incoming branch version',
+          'Your current branch version',
+          'The common ancestor only',
+          'Deleted files'
+        ],
+        answer: 1,
+        explain: 'Between `<<<<<<< HEAD` and `=======` is your current branch; between `=======` and `>>>>>>>` is the incoming branch.'
+      },
+      {
+        world: 'basics',
+        level: 'LVL 03 · Merge Conflicts',
+        q: 'You hit a messy merge conflict and want to cancel the merge completely and go back. Which command do you run?',
+        options: ['git merge --abort', 'git reset --soft HEAD', 'git revert HEAD', 'git stash pop'],
+        answer: 0,
+        explain: '`git merge --abort` cleanly stops the merge and restores your working tree to its pre-merge state.'
+      },
+      {
+        world: 'advanced',
+        level: 'LVL 04 · Interactive Rebase',
+        q: 'In `git rebase -i`, what is the difference between `squash` and `fixup`?',
+        options: [
+          'Both delete the commit completely',
+          '`squash` combines commit messages; `fixup` discards the current commit message',
+          '`fixup` reorders commits; `squash` rewords them',
+          'There is no difference'
+        ],
+        answer: 1,
+        explain: '`fixup` folds the changes into the previous commit and throws away its noisy message (great for `wip` or `fix typo`).'
+      },
+      {
+        world: 'advanced',
+        level: 'LVL 05 · Cherry-Pick',
+        q: 'You need one bug-fix commit from `feature/dashboard` onto `release/v1.0` without merging the whole feature. Which flag records the source commit hash?',
+        options: [
+          'git cherry-pick -x <hash>',
+          'git cherry-pick --hard <hash>',
+          'git merge --single <hash>',
+          'git rebase -i <hash>'
+        ],
+        answer: 0,
+        explain: '`git cherry-pick -x <hash>` copies the single commit and appends `(cherry picked from commit ...)` to the message.'
+      },
+      {
+        world: 'advanced',
+        level: 'LVL 06 · Stash',
+        q: 'Why should you use `git stash push -u -m "label"` instead of plain `git stash` when you created a new untracked file?',
+        options: [
+          '`-u` pushes the stash to GitHub',
+          '`-u` includes untracked files, which stash ignores by default',
+          '`-u` deletes untracked files',
+          'Plain `git stash` requires a merge commit'
+        ],
+        answer: 1,
+        explain: 'By default `git stash` only saves tracked modified/staged files. `-u` (`--include-untracked`) includes new untracked files.'
+      },
+      {
+        world: 'advanced',
+        level: 'LVL 07 · Reset vs Revert',
+        q: 'A bad commit was already pushed to `main` and teammates have pulled it. Which command safely undoes it?',
+        options: [
+          'git reset --hard HEAD~1',
+          'git revert <hash>',
+          'git rebase -i HEAD~2',
+          'git branch -D main'
+        ],
+        answer: 1,
+        explain: '`git revert` creates a new commit that cancels the bad commit while preserving shared history.'
+      },
+      {
+        world: 'advanced',
+        level: 'LVL 07 · Reset vs Revert',
+        q: 'You ran `git reset --hard HEAD~2` locally and realized you still need those commits. What tool helps you find their hashes?',
+        options: ['git status', 'git reflog', 'git tag', 'git stash list'],
+        answer: 1,
+        explain: '`git reflog` records every recent position of `HEAD`, letting you recover lost local commits with `git reset --hard <old-hash>`.'
+      },
+      {
+        world: 'advanced',
+        level: 'LVL 08 · Tags & Releases',
+        q: 'According to Semantic Versioning (`MAJOR.MINOR.PATCH`), how should `1.2.0` change for a backwards-compatible new feature?',
+        options: ['1.2.1', '1.3.0', '2.0.0', '1.2.0-fix'],
+        answer: 1,
+        explain: 'New backwards-compatible functionality increments `MINOR` and resets `PATCH` to 0 (`1.3.0`).'
+      },
+      {
+        world: 'advanced',
+        level: 'LVL 09 · GitHub Workflow',
+        q: 'In a Pull Request description, what does writing `Closes #14` do when the PR is merged into the default branch?',
+        options: [
+          'Deletes branch #14',
+          'Automatically closes GitHub Issue #14',
+          'Reverts commit #14',
+          'Runs GitHub Actions 14 times'
+        ],
+        answer: 1,
+        explain: 'Keywords like `Closes #N`, `Fixes #N`, or `Resolves #N` link the PR to the issue and auto-close it on merge.'
+      },
+      {
+        world: 'advanced',
+        level: 'LVL 10 · GitHub Actions',
+        q: 'Where must GitHub Actions workflow YAML files live in a repository?',
+        options: [
+          '.git/workflows/',
+          '.github/workflows/',
+          'actions/ci/',
+          'workflows/main/'
+        ],
+        answer: 1,
+        explain: 'GitHub Actions automatically discovers workflow YAML files inside `.github/workflows/`.'
+      }
+    ];
+
+    let deck = [];
+    let idx = 0;
+    let xp = 0;
+    let hp = 3;
+    let streak = 0;
+    let answered = false;
+    let missed = [];
+
+    const $ = (id) => document.getElementById(id);
+
+    function startQuiz(mode) {
+      deck = QUESTIONS.filter((q) => mode === 'all' || q.world === mode);
+      idx = 0;
+      xp = 0;
+      hp = 3;
+      streak = 0;
+      missed = [];
+      $('screen-start').classList.add('hidden');
+      $('screen-result').classList.add('hidden');
+      $('screen-quiz').classList.remove('hidden');
+      updateHud();
+      renderQuestion();
+    }
+
+    function updateHud() {
+      $('hud-hp').textContent = hp > 0 ? '♥'.repeat(hp) : '💀';
+      $('hud-xp').textContent = `${xp} XP`;
+      $('hud-streak').textContent = `${streak}x 🔥`;
+      const pct = deck.length ? Math.round((idx / deck.length) * 100) : 0;
+      $('hud-bar').style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const item = deck[idx];
+      $('q-badge').textContent = item.level;
+      $('q-text').textContent = item.q;
+      $('q-counter').textContent = `Question ${idx + 1} / ${deck.length}`;
+      $('q-feedback').className = 'feedback hidden';
+      $('btn-next').classList.add('hidden');
+
+      const opts = $('q-options');
+      opts.innerHTML = '';
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-key">${i + 1}</span><span>${escapeHtml(opt)}</span>`;
+        btn.onclick = () => selectOption(i);
+        opts.appendChild(btn);
+      });
+    }
+
+    function selectOption(choice) {
+      if (answered) return;
+      answered = true;
+      const item = deck[idx];
+      const buttons = $('q-options').querySelectorAll('.option-btn');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.answer) b.classList.add('correct');
+        if (i === choice && choice !== item.answer) b.classList.add('wrong');
+      });
+
+      const fb = $('q-feedback');
+      fb.classList.remove('hidden');
+      if (choice === item.answer) {
+        streak += 1;
+        const bonus = streak >= 3 ? 25 : 0;
+        xp += 100 + bonus;
+        fb.className = 'feedback ok';
+        $('fb-title').textContent = bonus ? `✅ CRITICAL HIT! +${100 + bonus} XP` : '✅ QUEST CLEARED! +100 XP';
+      } else {
+        streak = 0;
+        if (hp > 0) hp -= 1;
+        missed.push(item);
+        fb.className = 'feedback bad';
+        $('fb-title').textContent = '💥 TRAP TRIGGERED! -1 HP';
+      }
+      $('fb-body').textContent = item.explain;
+      $('btn-next').textContent = idx + 1 < deck.length ? 'NEXT QUEST ▶' : 'VIEW SCOREBOARD 🏆';
+      $('btn-next').classList.remove('hidden');
+      updateHud();
+    }
+
+    function nextQuestion() {
+      idx += 1;
+      if (idx < deck.length) {
+        updateHud();
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      $('hud-bar').style.width = '100%';
+      $('screen-quiz').classList.add('hidden');
+      $('screen-result').classList.remove('hidden');
+
+      const correctCount = deck.length - missed.length;
+      const pct = Math.round((correctCount / deck.length) * 100);
+      let rank = '🌱 GIT APPRENTICE';
+      if (pct >= 90) rank = '🚀 RELEASE COMMANDER';
+      else if (pct >= 70) rank = '⚔️ HISTORY WEAVER';
+      else if (pct >= 50) rank = '🛠️ BRANCH TACTICIAN';
+
+      $('res-rank').textContent = rank;
+      $('res-stats').textContent = `Score: ${correctCount}/${deck.length} (${pct}%) · Total XP: ${xp}`;
+
+      const revWrap = $('res-review-wrap');
+      const revList = $('res-review');
+      revList.innerHTML = '';
+      if (missed.length > 0) {
+        revWrap.classList.remove('hidden');
+        missed.forEach((m) => {
+          const div = document.createElement('div');
+          div.className = 'review-item';
+          div.innerHTML = `<strong style="color:var(--yellow)">${escapeHtml(m.level)}</strong><br/>${escapeHtml(m.q)}<br/><span style="color:var(--green)">Answer: ${escapeHtml(m.options[m.answer])}</span>`;
+          revList.appendChild(div);
+        });
+      } else {
+        revWrap.classList.add('hidden');
+      }
+    }
+
+    function resetToMenu() {
+      $('screen-result').classList.add('hidden');
+      $('screen-start').classList.remove('hidden');
+      xp = 0; hp = 3; streak = 0; idx = 0; deck = [];
+      updateHud();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ($('screen-quiz').classList.contains('hidden')) return;
+      if (!answered && ['1', '2', '3', '4'].includes(e.key)) {
+        const i = Number(e.key) - 1;
+        if (deck[idx] && i < deck[idx].options.length) selectOption(i);
+      } else if (answered && e.key === 'Enter') {
+        nextQuestion();
+      }
+    });
+  </script>
+</body>
+</html>
