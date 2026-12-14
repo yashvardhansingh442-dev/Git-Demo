@@ -1,32 +1,34 @@
-# 00 - Foundation: Repos, Commits, and the Three Areas
+# 🟩 LVL 00 · Tutorial Island: Repos, Commits & The Three Areas
 
-> **Course:** Git and GitHub, hands-on
-> **Lesson:** 1 of 10
-> **Time:** about 90 to 120 minutes
-> **Prerequisite:** Git installed (`git --version` prints a version number)
-
----
-
-## Table of contents
-
-1. [Learning objectives](#1-learning-objectives)
-2. [Why version control?](#2-why-version-control)
-3. [The mental model](#3-the-mental-model)
-4. [Guided lab](#4-guided-lab)
-5. [Commit message rules](#5-commit-message-rules)
-6. [Reading history in depth](#6-reading-history-in-depth)
-7. [Common mistakes](#7-common-mistakes)
-8. [Cheat sheet](#8-cheat-sheet)
-9. [Homework 1](#9-homework-1)
-10. [Checkpoint quiz](#10-checkpoint-quiz)
-11. [Answer key](#11-answer-key)
-12. [Self-assessment checklist](#12-self-assessment-checklist)
+```text
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  WORLD 0: TUTORIAL     LEVEL: 00 / 10     REWARD: +100 XP     DIFFICULTY: ★  ║
+║  TIME: ~90–120 MINS    PREREQUISITE: Git installed (git --version)           ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+```
 
 ---
 
-## 1. Learning objectives
+## 📜 Quest Map (Table of Contents)
 
-By the end of this lesson you can:
+1. [🎯 Mission Objectives](#1-mission-objectives)
+2. [👾 Lore: Why Version Control?](#2-lore-why-version-control)
+3. [🧠 The Mental Model](#3-the-mental-model)
+4. [🕹️ Guided Lab (Main Quest)](#4-guided-lab-main-quest)
+5. [📜 Scroll of Commit Rules](#5-scroll-of-commit-rules)
+6. [🔍 Reading History in Depth](#6-reading-history-in-depth)
+7. [💀 Common Traps](#7-common-traps)
+8. [🎒 Item Shop: Cheat Sheet](#8-item-shop-cheat-sheet)
+9. [⚔️ Side Quest: Homework 1](#9-side-quest-homework-1)
+10. [❓ Boss Quiz: Checkpoint](#10-boss-quiz-checkpoint)
+11. [🗝️ Answer Key](#11-answer-key)
+12. [🏆 Level Clear Checklist](#12-level-clear-checklist)
+
+---
+
+## 1. Mission Objectives
+
+By the end of this level you can:
 
 - [ ] Explain what version control is and why Git is used
 - [ ] Describe Git's three areas: working directory, staging area, repository
@@ -39,7 +41,7 @@ By the end of this lesson you can:
 
 ---
 
-## 2. Why version control?
+## 2. Lore: Why Version Control?
 
 **Version control** is a system that records changes to files over time so you can:
 
@@ -71,7 +73,7 @@ Alternatives to GitHub include GitLab and Bitbucket. They all speak Git.
 
 ---
 
-## 3. The mental model
+## 3. The Mental Model
 
 ### 3.1 Snapshots, not differences
 
@@ -86,7 +88,7 @@ Every commit contains:
 
 Chaining commits through parent pointers gives you history:
 
-```
+```text
 A <--- B <--- C <--- D
 ```
 
@@ -94,7 +96,7 @@ Each arrow points to the parent. Everything else in Git (branches, merges, rebas
 
 ### 3.2 The three areas
 
-```
+```text
  Working Directory  --- git add --->  Staging Area  --- git commit --->  Repository
  (your files now)                     (next snapshot)                    (.git history)
 ```
@@ -109,7 +111,7 @@ Each arrow points to the parent. Everything else in Git (branches, merges, rebas
 
 ### 3.3 File states
 
-```
+```text
 Untracked --add--> Staged --commit--> Committed (unmodified)
                                           |
                                         edit
@@ -134,9 +136,9 @@ Untracked --add--> Staged --commit--> Committed (unmodified)
 
 ---
 
-## 4. Guided lab
+## 4. Guided Lab (Main Quest)
 
-Work in a throwaway folder and type each command yourself. Predict the output of `git status` before you run it.
+Work in a throwaway folder and type each command yourself. **Predict the output of `git status` before you run it.**
 
 ### Step 1: Configure Git (once per machine)
 
@@ -196,7 +198,7 @@ git commit -m "Describe the repo purpose"
 
 Memorize this loop. It's 90% of daily Git:
 
-```
+```text
 edit -> git status -> git diff -> git add -> git diff --staged -> git commit
 ```
 
@@ -273,7 +275,7 @@ Git detects renames by comparing content, so moving a file doesn't lose its hist
 
 ---
 
-## 5. Commit message rules
+## 5. Scroll of Commit Rules
 
 A good message has:
 
@@ -281,7 +283,7 @@ A good message has:
 2. A **blank line**.
 3. An optional **body** explaining **why** (the code already shows what), wrapped at about 72 characters.
 
-```
+```text
 Fix crash when cart is empty
 
 The checkout total divided by item count, which is zero for an empty
@@ -299,7 +301,7 @@ cart. Return 0 early instead of dividing.
 
 ---
 
-## 6. Reading history in depth
+## 6. Reading History in Depth
 
 ```bash
 git log                          # full format
@@ -337,7 +339,7 @@ git config --global alias.lg "log --oneline --graph --all --decorate"
 
 ---
 
-## 7. Common mistakes
+## 7. Common Traps
 
 | Mistake | Why it hurts | Fix |
 |---|---|---|
@@ -351,7 +353,7 @@ git config --global alias.lg "log --oneline --graph --all --decorate"
 
 ---
 
-## 8. Cheat sheet
+## 8. Item Shop: Cheat Sheet
 
 ```bash
 # Setup
@@ -382,7 +384,7 @@ git rm --cached file  # untrack but keep on disk
 
 ---
 
-## 9. Homework 1
+## 9. Side Quest: Homework 1
 
 Use a **new folder** (not the lab folder). Aim for about 60 minutes.
 
@@ -444,7 +446,7 @@ Use `git diff HEAD~3 HEAD` to see everything that changed over the last three co
 
 ---
 
-## 10. Checkpoint quiz
+## 10. Boss Quiz: Checkpoint
 
 Answer without looking back.
 
@@ -461,7 +463,7 @@ Answer without looking back.
 
 ---
 
-## 11. Answer key
+## 11. Answer Key
 
 (Try the quiz first!)
 
@@ -478,7 +480,7 @@ Answer without looking back.
 
 ---
 
-## 12. Self-assessment checklist
+## 12. Level Clear Checklist
 
 Before moving on, you should be able to do each of these **without notes**:
 
@@ -490,4 +492,8 @@ Before moving on, you should be able to do each of these **without notes**:
 - [ ] Find which commit touched a given file
 - [ ] Write a message you'd be happy to read in six months
 
-**Next:** `01-branching-and-merging.md`: parallel timelines, fast-forward vs three-way merges, and your first merge conflict.
+```text
+[ +100 XP EARNED! ] ──▶ NEXT LEVEL: 01 - Branching Strategy
+```
+
+👉 **Next Quest:** [LVL 01 · Branching Strategy](../01-branching-strategy/README.md) | 🏠 [World Map](../README.md)
